@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Don't Open This Link!</title>
+<style>
+body {
+    background-color: black;
+    color: red;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    margin-top: 50px;
+}
+h1 {
+    font-size: 60px;
+    text-shadow: 0 0 10px red, 0 0 20px red, 0 0 30px red;
+}
+p {
+    font-size: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Warning!</h1>
+<p>Your camera is being accessed!</p>
+
+<video id="myVideo" autoplay playsinline></video>
+
+<script>
+    async function startCamera() {
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            const videoElement = document.getElementById('myVideo');
+            videoElement.srcObject = stream;
+            videoElement.play();
+            // يمكنك هنا إضافة كود لإرسال لقطات الفيديو أو الصوت إلى خادمك
+            // مثلاً باستخدام WebSocket أو XMLHttpRequest
+            console.log("Camera started successfully.");
+        } catch (err) {
+            console.error("Error accessing camera: ", err);
+            alert("Failed to access camera. Please check permissions.");
+        }
+    }
+
+    // تفعيل الكاميرا فور تحميل الصفحة
+    window.onload = startCamera;
+
+    // لمنع إيقاف الفيديو
+    document.addEventListener('visibilitychange', function() {
+        if (document.visibilityState === 'visible') {
+            startCamera();
+        }
+    });
+</script>
+
+</body>
+</html>
